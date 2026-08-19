@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Numerology · Lo Shu Grid + Best Number Tool</title>
+  <meta name="description"
+    content="Mobile Numerology Checker with Lo Shu Grid Birth Chart. Check 10-digit mobile number for Best and Dangerous pairs along with Single Digit numerology. Free online tool in Hindi.">
+  <meta name="keywords"
+    content="Mobile Numerology, Best Number, Dangerous Number, Numerology Checker, Lo Shu Grid, Hindi Tool, 10 Digit Mobile Number">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.example.com/mobile-numerology-checker">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: linear-gradient(145deg, #f7f3e9 0%, #e8dfd1 100%);
+      min-height: 100vh;
+      padding: 20px
+    }
+
+    header,
+    footer {
+      background: #2563eb;
+      color: #fff;
+      text-align: center;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 20px
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.3px
+    }
+
+    header p {
+      opacity: 0.9;
+      font-size: 14px
+    }
+
+    .container {
+      max-width: 960px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px
+    }
+
+    @media(max-width:700px) {
+      .container {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+      padding: 20px;
+      border: 1px solid #ede6db
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: #2d241e;
+      border-bottom: 2px dashed #dacfbe;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .card h2 small {
+      font-size: 13px;
+      font-weight: 400;
+      color: #7f6b58
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 1px solid #d5c6b4;
+      border-radius: 12px;
+      margin: 8px 0;
+      background: #fcf8f2;
+      transition: 0.15s
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #a7866b;
+      box-shadow: 0 0 0 3px rgba(167, 134, 107, 0.2)
+    }
+
+    .btn {
+      background: #4d3a2b;
+      border: none;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.15s;
+      width: 100%;
+      border: 1px solid #3d2e20;
+      margin-top: 6px
+    }
+
+    .btn:hover {
+      background: #634d3a;
+      transform: scale(1.01)
+    }
+
+    .btn:active {
+      transform: scale(0.97)
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    .row .gender-group {
+      display: flex;
+      gap: 6px;
+      background: #ede4d8;
+      padding: 4px 12px;
+      border-radius: 60px;
+      margin-left: auto
+    }
+
+    .gender-group label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      padding: 4px 8px;
+      border-radius: 40px;
+      cursor: pointer
+    }
+
+    .gender-group input {
+      display: none
+    }
+
+    .gender-group label.active {
+      background: #4d3a2b;
+      color: #fff
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px
+    }
+
+    th,
+    td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #eee;
+      text-align: center
+    }
+
+    th {
+      background: #f1f5f9;
+      border-radius: 8px
+    }
+
+    .best {
+      background: #e6f4ea;
+      color: #137333;
+      font-weight: 700;
+      border-radius: 40px;
+      padding: 2px 12px
+    }
+
+    .danger {
+      background: #fdecea;
+      color: #a50e0e;
+      font-weight: 700;
+      border-radius: 40px;
+      padding: 2px 12px
+    }
+
+    .neutral {
+      color: #64748b
+    }
+
+    .single-digit-box {
+      background: #f0e8de;
+      padding: 12px 16px;
+      border-radius: 60px;
+      text-align: center;
+      margin: 12px 0;
+      font-size: 18px;
+      border: 1px solid #ddd0bf
+    }
+
+    .single-digit-box span {
+      color: #2563eb;
+      font-weight: 700
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #dacfbe;
+      padding: 4px;
+      border-radius: 12px;
+      max-width: 160px;
+      margin: 8px auto
+    }
+
+    .ref-cell {
+      background: #fcf8f2;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      border-radius: 6px;
+      font-size: 15px
+    }
+
+    .loshu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #e2d5c6;
+      padding: 10px;
+      border-radius: 24px;
+      max-width: 360px;
+      margin: 10px auto
+    }
+
+    .cell {
+      background: #fcf8f2;
+      aspect-ratio: 1/1;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border: 1px solid #f1e7db;
+      min-height: 70px
+    }
+
+    .cell .pos {
+      font-size: 11px;
+      opacity: 0.5;
+      background: #ede4d8;
+      padding: 0 8px;
+      border-radius: 40px
+    }
+
+    .cell .digits {
+      font-size: 22px;
+      font-weight: 600;
+      color: #251e17;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px
+    }
+
+    .cell .digits .d {
+      background: #efe5d9;
+      border-radius: 30px;
+      padding: 0 6px;
+      font-size: 18px;
+      min-width: 24px
+    }
+
+    .cell .tag {
+      font-size: 10px;
+      background: #dccfc0;
+      padding: 0 8px;
+      border-radius: 40px;
+      margin-top: 2px
+    }
+
+    .driver-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 30px;
+      background: #f0e8de;
+      padding: 10px 16px;
+      border-radius: 60px;
+      border: 1px solid #ddd0bf;
+      margin: 14px 0
+    }
+
+    .driver-box .item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px
+    }
+
+    .driver-box .badge {
+      background: #4d3a2b;
+      color: #fff;
+      padding: 0 14px;
+      border-radius: 40px;
+      font-weight: 600;
+      min-width: 36px;
+      text-align: center
+    }
+
+    .kua-badge {
+      background: #dccfc0;
+      padding: 0 14px;
+      border-radius: 40px;
+      font-weight: 500
+    }
+
+    .lucky-section {
+      background: #e8dfd1;
+      border-radius: 20px;
+      padding: 14px 18px;
+      border: 1px solid #d5c6b4;
+      margin-top: 14px;
+      text-align: center
+    }
+
+    .lucky-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 20px;
+      margin: 8px 0
+    }
+
+    .lucky-item {
+      background: #fcf8f2;
+      padding: 2px 16px;
+      border-radius: 60px;
+      border: 1px solid #cbbba8;
+      font-size: 14px
+    }
+
+    .lucky-item strong {
+      font-size: 16px
+    }
+
+    .lucky-advice {
+      background: #f2ebe1;
+      padding: 8px 14px;
+      border-radius: 60px;
+      border: 1px solid #d5c6b4;
+      font-size: 14px;
+      margin-top: 8px
+    }
+
+    .footnote {
+      font-size: 12px;
+      color: #7f6b58;
+      text-align: center;
+      border-top: 1px solid #e6dacd;
+      padding-top: 12px;
+      margin-top: 16px
+    }
+
+    footer {
+      margin-top: 20px;
+      background: #2563eb;
+      color: #fff;
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    @media(max-width:500px) {
+      .two-col {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>📱 Mobile Numerology · Lo Shu Grid</h1>
+    <p>जन्मतिथि + मोबाइल नंबर — Best & Dangerous pairs, Single Digit, Birth Chart</p>
+  </header>
+
+  <div class="container">
+    <!-- LEFT CARD: Birth Chart + Lucky Number -->
+    <div class="card">
+      <h2>🪷 बर्थ चार्ट <small>· लोशु ग्रिड</small></h2>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+        <label style="font-weight:500;color:#4b3828;font-size:14px;">जन्म तिथि</label>
+        <input type="date" id="birthdate" value="2000-01-01" style="flex:1;min-width:140px">
+        <div class="gender-group">
+          <label class="active" onclick="setGender('male')"><input type="radio" name="gender" value="male" checked>
+            ♂</label>
+          <label onclick="setGender('female')"><input type="radio" name="gender" value="female"> ♀</label>
+        </div>
+      </div>
+      <button class="btn" id="genChartBtn">✨ चार्ट बनाएं</button>
+
+      <!-- reference grid -->
+      <div style="display:flex;align-items:center;gap:12px;margin:12px 0 6px;flex-wrap:wrap;justify-content:center">
+        <span style="font-size:13px;color:#4d3a2b;">📐 संदर्भ</span>
+        <div class="ref-grid">
+          <div class="ref-cell">4</div>
+          <div class="ref-cell">9</div>
+          <div class="ref-cell">2</div>
+          <div class="ref-cell">3</div>
+          <div class="ref-cell">5</div>
+          <div class="ref-cell">7</div>
+          <div class="ref-cell">8</div>
+          <div class="ref-cell">1</div>
+          <div class="ref-cell">6</div>
+        </div>
+      </div>
+
+      <!-- Lo Shu Grid -->
+      <div class="loshu-grid" id="loshuGrid"></div>
+
+      <!-- Driver / Conductor / Kua -->
+      <div class="driver-box" id="driverBox">
+        <div class="item">🚗 ड्राइवर <span class="badge" id="driverVal">-</span></div>
+        <div class="item">🚂 कंडक्टर <span class="badge" id="conductorVal">-</span></div>
+        <div class="item"><span class="kua-badge">🌀 कुआ <strong id="kuaVal">-</strong></span></div>
+      </div>
+
+      <!-- Lucky mobile number suggestion -->
+      <div class="lucky-section" id="luckySection">
+        <div style="font-weight:600;font-size:16px;">📱 भाग्यशाली मोबाइल नंबर</div>
+        <div class="lucky-grid">
+          <div class="lucky-item"><strong>मूलांक</strong> <span id="rootNumber">-</span></div>
+          <div class="lucky-item"><strong>भाग्यांक</strong> <span id="destinyNumber">-</span></div>
+          <div class="lucky-item"><strong>शुभ</strong> <span id="luckyDigits">1,3,5,6</span></div>
+          <div class="lucky-item"><strong>अशुभ</strong> <span id="unluckyDigits">2,4,8</span></div>
+        </div>
+        <div class="lucky-advice" id="luckyAdvice">⚡ शुभ योग: <span id="bestSum">-</span> · 2,4,8 से बचें</div>
+      </div>
+      <div class="footnote">जन्म तिथि के अंक + ड्राइवर + कंडक्टर + कुआ · 0 को नज़रअंदाज़ करें</div>
+    </div>
+
+    <!-- RIGHT CARD: Mobile Number Checker -->
+    <div class="card">
+      <h2>📞 मोबाइल नंबर चेकर</h2>
+      <input id="mobile" type="text" placeholder="10 digit mobile number" maxlength="10" />
+      <button class="btn" onclick="checkMobile()">🔍 Check Number</button>
+
+      <div class="single-digit-box" id="singleDigitBox">🔢 Single Digit: <span id="singleDigitDisplay">-</span></div>
+
+      <div class="scroll">
+        <table id="resultTable" style="display:none">
+          <thead>
+            <tr>
+              <th>Pair</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div id="mobileAdvice"
+        style="margin-top:10px;font-size:14px;text-align:center;background:#f0e8de;padding:8px;border-radius:40px;display:none">
+      </div>
+      <div class="footnote" style="margin-top:10px;">BEST · DANGER · अन्य तटस्थ (neutral)</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Mobile Numerology · MHV | All rights reserved.</p>
+  </footer>
+
+  <script>
+    // --------------------------------------------------------------
+    //  REFERENCE & CONSTANTS
+    // --------------------------------------------------------------
+    const REFERENCE = [[4, 9, 2], [3, 5, 7], [8, 1, 6]];
+    const BEST = new Set([11, 12, 13, 15, 17, 19, 25, 29, 31, 33, 35, 36, 37, 39, 51, 52, 53, 55, 57, 59, 63, 66, 69, 71, 73, 75, 91, 92, 93, 95, 96, 99]);
+    const DANGER = new Set([14, 16, 18, 20, 21, 22, 23, 24, 26, 27, 28, 32, 34, 38, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 54, 56, 58, 61, 62, 64, 65, 67, 68, 72, 74, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 94, 97, 98]);
+
+    // --------------------------------------------------------------
+    //  UTILITY
+    // --------------------------------------------------------------
+    function reduceToSingleDigit(num) {
+      let val = num;
+      while (val > 9) { val = String(val).split('').reduce((a, d) => a + Number(d), 0); }
+      return val;
+    }
+
+    function computeDriver(day) { return reduceToSingleDigit(day); }
+    function computeConductor(day, month, year) { return reduceToSingleDigit(day + month + year); }
+
+    function computeKua(year, gender) {
+      const yearSum = String(year).split('').reduce((a, d) => a + Number(d), 0);
+      const singleYear = reduceToSingleDigit(yearSum);
+      if (gender === 'male') {
+        let k = 11 - singleYear;
+        if (k === 11) k = 2;
+        if (k > 9) k = reduceToSingleDigit(k);
+        return k;
+      } else {
+        let k = singleYear + 4;
+        if (k > 9) k = reduceToSingleDigit(k);
+        return k;
+      }
+    }
+
+    function getLuckyAdvice(driver, conductor) {
+      const root = driver;
+      const destiny = conductor;
+      const luckySet = [1, 3, 5, 6];
+      const unluckySet = [2, 4, 8];
+      let suggested = reduceToSingleDigit(root + destiny);
+      if (unluckySet.includes(suggested)) {
+        suggested = [1, 3, 5, 6].reduce((a, b) => Math.abs(a - suggested) < Math.abs(b - suggested) ? a : b);
+      } else if (!luckySet.includes(suggested)) {
+        suggested = 3;
+      }
+      return { root, destiny, suggested, luckyDigits: luckySet.join(', '), unluckyDigits: unluckySet.join(', ') };
+    }
+
+    // --------------------------------------------------------------
+    //  BIRTH CHART (Lo Shu Grid)
+    // --------------------------------------------------------------
+    function buildBirthChart(dateStr, gender = 'male') {
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return null;
+      const year = parseInt(parts[0]), month = parseInt(parts[1]), day = parseInt(parts[2]);
+      if (isNaN(year) || isNaN(month) || isNaN(day)) return null;
+
+      const dateDigits = [];
+      const full = String(day) + String(month) + String(year);
+      for (let ch of full) { const d = parseInt(ch); if (!isNaN(d) && d !== 0) dateDigits.push(d); }
+
+      const driver = computeDriver(day);
+      const conductor = computeConductor(day, month, year);
+      const kua = computeKua(year, gender);
+      const allNumbers = [...dateDigits, driver, conductor, kua];
+
+      const gridMap = {};
+      for (let i = 1; i <= 9; i++) gridMap[i] = [];
+      for (let d of allNumbers) { if (d >= 1 && d <= 9) gridMap[d].push(d); }
+
+      let html = '';
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const pos = REFERENCE[r][c];
+          const digits = gridMap[pos] || [];
+          let digitHtml = digits.map(d => `<span class="d">${d}</span>`).join('');
+          if (!digitHtml) digitHtml = '—';
+          let tags = [];
+          if (digits.includes(driver)) tags.push('🚗');
+          if (digits.includes(conductor)) tags.push('🚂');
+          if (digits.includes(kua)) tags.push('🌀');
+          let tagHtml = tags.length ? `<div class="tag">${tags.join(' ')}</div>` : '';
+          html += `<div class="cell"><div class="pos">${pos}</div><div class="digits">${digitHtml}</div>${tagHtml}</div>`;
+        }
+      }
+      const lucky = getLuckyAdvice(driver, conductor);
+      return { gridHtml: html, driver, conductor, kua, lucky };
+    }
+
+    function renderBirthChart(dateStr, gender = 'male') {
+      const result = buildBirthChart(dateStr, gender);
+      if (!result) {
+        document.getElementById('loshuGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:10px;color:#7f6b58;">❌ तिथि सही नहीं</div>';
+        return;
+      }
+      document.getElementById('loshuGrid').innerHTML = result.gridHtml;
+      document.getElementById('driverVal').textContent = result.driver;
+      document.getElementById('conductorVal').textContent = result.conductor;
+      document.getElementById('kuaVal').textContent = result.kua;
+
+      const l = result.lucky;
+      document.getElementById('rootNumber').textContent = l.root;
+      document.getElementById('destinyNumber').textContent = l.destiny;
+      document.getElementById('bestSum').textContent = l.suggested;
+      document.getElementById('luckyDigits').textContent = l.luckyDigits;
+      document.getElementById('unluckyDigits').textContent = l.unluckyDigits;
+      document.getElementById('luckyAdvice').innerHTML = `⚡ शुभ योग: <strong>${l.suggested}</strong> · 2,4,8 से बचें (मूलांक ${l.root} + भाग्यांक ${l.destiny})`;
+    }
+
+    // --------------------------------------------------------------
+    //  MOBILE CHECKER
+    // --------------------------------------------------------------
+    function checkMobile() {
+      const num = document.getElementById('mobile').value.trim();
+      if (!/^\d{10}$/.test(num)) {
+        alert('कृपया 10 digit mobile number डालें');
+        return;
+      }
+
+      let sum = 0;
+      for (let i = 0; i < num.length; i++) sum += parseInt(num[i]);
+      const singleDigit = ((sum - 1) % 9) + 1;
+      document.getElementById('singleDigitDisplay').textContent = singleDigit;
+
+      const tbody = document.getElementById('tbody');
+      tbody.innerHTML = '';
+      let bestCount = 0, dangerCount = 0;
+
+      for (let i = 0; i < num.length - 1; i++) {
+        const pair = parseInt(num.substring(i, i + 2));
+        const tr = document.createElement('tr');
+        const tdPair = document.createElement('td');
+        tdPair.textContent = pair;
+        const tdRes = document.createElement('td');
+        if (BEST.has(pair)) { tdRes.textContent = '✅ BEST'; tdRes.className = 'best'; bestCount++; }
+        else if (DANGER.has(pair)) { tdRes.textContent = '⚠️ DANGER'; tdRes.className = 'danger'; dangerCount++; }
+        else tdRes.textContent = '➖ neutral';
+        tr.appendChild(tdPair);
+        tr.appendChild(tdRes);
+        tbody.appendChild(tr);
+      }
+      document.getElementById('resultTable').style.display = 'table';
+
+      // Advice based on best/danger count
+      const adviceDiv = document.getElementById('mobileAdvice');
+      adviceDiv.style.display = 'block';
+      const totalPairs = num.length - 1;
+      const bestPercent = Math.round((bestCount / totalPairs) * 100);
+      const dangerPercent = Math.round((dangerCount / totalPairs) * 100);
+      let msg = '';
+      if (bestPercent > 50) msg = '🌟 यह नंबर बहुत शुभ है! BEST pairs अधिक हैं।';
+      else if (dangerPercent > 40) msg = '⚠️ सावधान: DANGER pairs अधिक हैं। बेहतर नंबर चुनें।';
+      else if (bestPercent > 30) msg = '👍 संतुलित नंबर, कुछ BEST pairs हैं।';
+      else msg = '🔍 औसत नंबर, विशेषज्ञ से सलाह लें।';
+      adviceDiv.innerHTML = `📊 BEST: ${bestCount} · DANGER: ${dangerCount} · ${msg}`;
+
+      // Also show lucky number suggestion based on birth chart's best sum
+      const bestSum = document.getElementById('bestSum').textContent;
+      if (bestSum && bestSum !== '-') {
+        adviceDiv.innerHTML += ` · 📱 आपके लिए <strong>${bestSum}</strong> योग वाला नंबर शुभ है।`;
+      }
+    }
+
+    // --------------------------------------------------------------
+    //  GENDER TOGGLE
+    // --------------------------------------------------------------
+    function setGender(g) {
+      document.querySelectorAll('.gender-group label').forEach(el => el.classList.remove('active'));
+      document.querySelector(`.gender-group label input[value="${g}"]`)?.parentElement?.classList.add('active');
+      document.querySelector(`input[name="gender"][value="${g}"]`).checked = true;
+      generateChart();
+    }
+
+    // --------------------------------------------------------------
+    //  GENERATE CHART
+    // --------------------------------------------------------------
+    function generateChart() {
+      const dateVal = document.getElementById('birthdate').value;
+      if (!dateVal) return;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value || 'male';
+      renderBirthChart(dateVal, gender);
+    }
+
+    // --------------------------------------------------------------
+    //  INIT & EVENT BINDING
+    // --------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', function () {
+      // set default date
+      const dateInput = document.getElementById('birthdate');
+      if (dateInput) dateInput.value = '2000-01-01';
+
+      // chart generate button
+      document.getElementById('genChartBtn').addEventListener('click', generateChart);
+      dateInput.addEventListener('change', generateChart);
+
+      // gender radio change
+      document.querySelectorAll('.gender-group label input').forEach(el => {
+        el.addEventListener('change', function () {
+          document.querySelectorAll('.gender-group label').forEach(l => l.classList.remove('active'));
+          this.parentElement.classList.add('active');
+          generateChart();
+        });
+      });
+
+      // mobile input enter key
+      document.getElementById('mobile').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') checkMobile();
+      });
+
+      // initial chart
+      generateChart();
+    });
+  </script>
+</body>
+
+</html>
